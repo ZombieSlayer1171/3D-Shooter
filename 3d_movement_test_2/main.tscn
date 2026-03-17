@@ -1,0 +1,144 @@
+[gd_scene load_steps=6 format=3 uid="uid://du43fwtmh4w3x"]
+
+[ext_resource type="PackedScene" uid="uid://pxsb78kwg4vy" path="res://projectile.tscn" id="1_si8sj"]
+[ext_resource type="ArrayMesh" uid="uid://b4p23tqbkboo3" path="res://models/wpn_ak47.obj" id="2_n425y"]
+
+[sub_resource type="GDScript" id="GDScript_ubjss"]
+script/source = "extends CharacterBody3D
+
+@export var projectile_scene: PackedScene
+
+const SPEED = 5.0
+const JUMP_VELOCITY = 3
+
+# Get the gravity from the project settings to be synced with RigidBody nodes.
+var gravity = ProjectSettings.get_setting(\"physics/3d/default_gravity\")
+
+func _physics_process(delta):
+	# Add the gravity.
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+
+	# Handle Jump.
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var input_dir = Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")
+	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction:
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
+
+	move_and_slide()
+	
+	# Variables for mouse look
+var mouse_sensitivity = 0.003 # Lower number = slower, more precise aiming
+var camera_rotation = Vector2.ZERO
+
+# Called when the node enters the scene tree for the first time
+func _ready():
+	# Capture the mouse so it doesn't leave the game window
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+# Called every time an input event occurs (like mouse movement)
+func _input(event):
+	# Handle mouse look
+	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+		# Apply sensitivity to the mouse movement
+		var mouse_motion = event.relative * mouse_sensitivity
+		
+		# Horizontal mouse movement (left/right) rotates the whole player body around the Y-axis
+		rotate_y(-mouse_motion.x)
+		
+		# Vertical mouse movement (up/down) rotates the camera around the X-axis
+		# We apply this to the camera, not the body, to create a classic FPS view
+		$Camera3D.rotate_x(-mouse_motion.y)
+		# Clamp the vertical rotation to prevent the camera from flipping over
+		$Camera3D.rotation.x = clamp($Camera3D.rotation.x, -1.4, 1.4) # Limits to about -80 to 80 degrees
+	
+	# Pressing Escape releases the mouse
+	if event.is_action_pressed(\"ui_cancel\"):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	if event.is_action_pressed(\"use_item\"):
+		print(\"Shoot action detected!\")  # Debug: Is input working?
+		shoot_projectile()
+
+# Call this function when the player presses the shoot button
+func shoot_projectile():
+	# Make sure the projectile scene is assigned
+	if projectile_scene == null:
+		print(\"Error: No projectile scene assigned!\")
+		return
+	
+	# Instantiate the projectile
+		var projectile = projectile_scene.instantiate()
+	
+	# Determine the spawn point. For accuracy, you often want it from the camera's center.
+	# Spawning it at the camera's global position is a good start.
+	# For a more realistic effect with a visible weapon model, you'd spawn it from a \"Muzzle\" node.
+	var spawn_position = $Camera3D.global_position
+	var spawn_direction = -$Camera3D.global_transform.basis.z # Camera's forward direction
+	
+	# Set the projectile's position and initial velocity
+	projectile_scene.global_position = spawn_position
+	# Apply an impulse to launch it. Multiply by a speed factor.
+	projectile_scene.apply_central_impulse(spawn_direction * 4.0) # Speed
+	
+	# Add the projectile to the scene tree so it appears in the game world
+	print(\"Projectile spawned!\")
+	get_tree().root.add_child($\"projectile\")
+"
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qkqbk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8r6xk"]
+
+[node name="main" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.879964, 0.342435, -0.329245, 0, 0.693087, 0.720854, 0.475041, -0.634325, 0.609892, -20.4688, 56.9939, 22.1518)
+light_color = Color(1, 1, 0.866667, 1)
+light_energy = 2.0
+light_indirect_energy = 1.5
+light_angular_distance = 10.0
+directional_shadow_mode = 0
+
+[node name="floor" type="CSGBox3D" parent="."]
+transform = Transform3D(11.9058, 0, 0, 0, 0.0354725, 0, 0, 0, 22.4609, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.63959, 0, 1.76798, 0)
+use_collision = true
+
+[node name="Player_CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.574813, 1.17808, 5.2306)
+safe_margin = 0.01
+script = SubResource("GDScript_ubjss")
+projectile_scene = ExtResource("1_si8sj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player_CharacterBody3D"]
+mesh = SubResource("CapsuleMesh_qkqbk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player_CharacterBody3D"]
+shape = SubResource("CapsuleShape3D_8r6xk")
+
+[node name="Camera3D" type="Node3D" parent="Player_CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.659316, 0)
+
+[node name="Camera" type="Camera3D" parent="Player_CharacterBody3D/Camera3D"]
+fov = 90.0
+far = 1000.0
+
+[node name="hand" type="MeshInstance3D" parent="Player_CharacterBody3D/Camera3D/Camera"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0692544, -0.232695, -1.04329)
+mesh = ExtResource("2_n425y")
+
+[node name="projectile" parent="." instance=ExtResource("1_si8sj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.110749, 1.71069, 3.79858)
