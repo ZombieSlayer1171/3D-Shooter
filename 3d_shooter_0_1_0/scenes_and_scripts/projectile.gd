@@ -32,8 +32,7 @@ func _process(delta):
 	distance_traveled += (velocity_z / Engine.get_physics_frames()) # Remembers how far the projectile moved this tick.
 	piercing = piercing * (1 - drag_coefficient) # Adjusts the projectile's momentum according as affected by drag.
 	piercing = round(10000 * piercing) / 10000 # Round piercing to 5 decimal places for simplicity.
-	print("
-	") # Places a line break in the output.
+	print("\n") # Places a line break in the output.
 	print("After moving forward during the tick:")
 	print("Piercing: ", piercing)
 	if distance_traveled < 1000:
