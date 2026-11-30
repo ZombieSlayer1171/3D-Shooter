@@ -1,0 +1,21 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://clr8qs04gtaxc"
+path="res://.godot/imported/hands_model_rigged.obj-f02c9492199a681123422d76e7da0071.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hands_model_rigged.obj-f02c9492199a681123422d76e7da0071.mesh"]
+
+source_file="res://models/hands_model_rigged.obj"
+dest_files=["res://.godot/imported/hands_model_rigged.obj-f02c9492199a681123422d76e7da0071.mesh", "res://.godot/imported/hands_model_rigged.obj-f02c9492199a681123422d76e7da0071.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true

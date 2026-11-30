@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://vucg43blumd4"]
+
+[ext_resource type="Script" path="res://enemy.gd" id="1_si7i4"]
+[ext_resource type="ArrayMesh" uid="uid://d4gvxifrpt7ec" path="res://models/assaultcube_playermodel.obj" id="2_kvwlj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pip6s"]
+radius = 0.467321
+height = 2.25475
+
+[node name="enemy" type="CharacterBody3D"]
+script = ExtResource("1_si7i4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0, 0.982174, 0)
+mesh = ExtResource("2_kvwlj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.08217, -0.1)
+shape = SubResource("CapsuleShape3D_pip6s")
