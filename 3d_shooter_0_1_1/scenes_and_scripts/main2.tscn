@@ -1,8 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://bgvoe2hrvj5c"]
+[gd_scene load_steps=3 format=3 uid="uid://bgvoe2hrvj5c"]
 
 [ext_resource type="PackedScene" uid="uid://bkawjaxv0u0wd" path="res://scenes_and_scripts/player.tscn" id="1_p3eus"]
 [ext_resource type="PackedScene" uid="uid://vucg43blumd4" path="res://scenes_and_scripts/enemy.tscn" id="2_hl1if"]
-[ext_resource type="Script" path="res://scenes_and_scripts/enemy.gd" id="3_ss3ir"]
 
 [node name="main" type="Node3D"]
 
@@ -28,17 +27,14 @@ size = Vector3(1.5, 1.5, 4)
 [node name="enemy" parent="." instance=ExtResource("2_hl1if")]
 transform = Transform3D(-3.93403e-08, 0, -0.9, 0, 0.9, 0, 0.9, 0, -3.93403e-08, 2.5, 0, -8.30853)
 safe_margin = 0.01
-script = ExtResource("3_ss3ir")
 
 [node name="enemy2" parent="." instance=ExtResource("2_hl1if")]
 transform = Transform3D(-3.93403e-08, 0, -0.9, 0, 0.9, 0, 0.9, 0, -3.93403e-08, 1.19898, 0, -47.9389)
 safe_margin = 0.01
-script = ExtResource("3_ss3ir")
 
 [node name="enemy3" parent="." instance=ExtResource("2_hl1if")]
 transform = Transform3D(-3.93403e-08, 0, -0.9, 0, 0.9, 0, 0.9, 0, -3.93403e-08, -1.0658, 0, -147.936)
 safe_margin = 0.01
-script = ExtResource("3_ss3ir")
 
 [node name="Player" parent="." instance=ExtResource("1_p3eus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.37359, 1.2444, 7.98504)
