@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+class_name BaseProjectile
 
 @onready var ray = $RayCast3D
 
@@ -34,6 +35,16 @@ func _process(delta):
 	distance_traveled += (velocity_z / Engine.get_physics_frames()) # Remembers how far the projectile moved this tick.
 	piercing = piercing * (1 - drag_coefficient) # Adjusts the projectile's momentum according as affected by drag.
 	piercing = round(10000 * piercing) / 10000 # Round piercing to 5 decimal places for simplicity.
+	
+	# Disabled to prevent quickly clogging the console
+	#_debug_print()
+
+	if piercing <= 0.01:
+		queue_free() # Despawn the projectile if the piercing is too low to prevent CPU lag.
+	if distance_traveled >= max_range:
+		queue_free() # Despawn the projectile when it travels a distance greater than or equal to its maximum range.
+
+func _debug_info():
 	print("\n") # Places a line break in the output.
 	print("After moving forward during the tick:")
 	print("Piercing: ", piercing)
@@ -42,11 +53,6 @@ func _process(delta):
 	if distance_traveled >= 1000:
 		print("Total distance traveled: ", round((100 * (distance_traveled))) / 100000, " kilometers.")
 	print("Forward velocity: ", round(velocity_z), "m/s, or ", round((100 * (velocity_z / Engine.get_physics_frames()))) / 100, "m per tick.")
-
-	if piercing <= 0.01:
-		queue_free() # Despawn the projectile if the piercing is too low to prevent CPU lag.
-	if distance_traveled >= max_range:
-		queue_free() # Despawn the projectile when it travels a distance greater than or equal to its maximum range.
 
 func _physics_process(delta: float) -> void: # Grav
 	if not is_on_floor():
