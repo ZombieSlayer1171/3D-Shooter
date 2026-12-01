@@ -11,6 +11,6 @@ func _physics_process(delta): # On every tick:
 		queue_free() # Remove the node from the scene entirely.
 
 func take_damage(damage):
-	print($enemy, " is hit and can take damage. The enemy's healthpoints started at ", healthpoints, ".")
+	print(self, " is hit and can take damage. The enemy's healthpoints started at ", healthpoints, ".")
 	healthpoints -= damage # Change this when you figure out how to deal damage differently depending on the weapon.
-	print($enemy, " received ", damage, " damage. Healthpoints changed to ", healthpoints, ".")
+	print(self, " received ", damage, " damage. Healthpoints changed to ", healthpoints, ".")
