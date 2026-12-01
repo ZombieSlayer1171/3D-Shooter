@@ -30,6 +30,8 @@ func _physics_process(delta: float) -> void:
 		if time_since_last_shot_ms >= MS_FIRE_DELAY:
 			fire()
 			last_shot = time_ms
+			if not is_full_auto:
+				is_trigger_down = false
 
 func fire():
 	var new_projectile : Node3D = projectile.instantiate() # Instantiate projectile.
