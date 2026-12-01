@@ -3,7 +3,7 @@
 importer="wavefront_obj"
 importer_version=1
 type="Mesh"
-uid="uid://clr8qs04gtaxc"
+uid="uid://uid373jphxxf"
 path="res://.godot/imported/hands_model_rigged.obj-f02c9492199a681123422d76e7da0071.mesh"
 
 [deps]
@@ -16,10 +16,6 @@ dest_files=["res://.godot/imported/hands_model_rigged.obj-f02c9492199a681123422d
 [params]
 
 generate_tangents=true
-generate_lods=true
-generate_shadow_mesh=true
-generate_lightmap_uv2=false
-generate_lightmap_uv2_texel_size=0.2
 scale_mesh=Vector3(1, 1, 1)
 offset_mesh=Vector3(0, 0, 0)
-force_disable_mesh_compression=false
+optimize_mesh=true

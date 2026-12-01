@@ -3,7 +3,7 @@
 importer="wavefront_obj"
 importer_version=1
 type="Mesh"
-uid="uid://d4gvxifrpt7ec"
+uid="uid://7o5gak8vi6ge"
 path="res://.godot/imported/assaultcube_playermodel.obj-462698bb696f21b23f712822d9a8b6af.mesh"
 
 [deps]
@@ -16,10 +16,6 @@ dest_files=["res://.godot/imported/assaultcube_playermodel.obj-462698bb696f21b23
 [params]
 
 generate_tangents=true
-generate_lods=true
-generate_shadow_mesh=true
-generate_lightmap_uv2=false
-generate_lightmap_uv2_texel_size=0.2
 scale_mesh=Vector3(1, 1, 1)
 offset_mesh=Vector3(0, 0, 0)
-force_disable_mesh_compression=false
+optimize_mesh=true

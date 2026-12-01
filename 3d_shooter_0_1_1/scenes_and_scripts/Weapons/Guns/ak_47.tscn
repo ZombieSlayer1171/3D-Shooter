@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://d4bjgn8luue7f"]
 
-[ext_resource type="Script" uid="uid://ct7ksybdvw7h4" path="res://scenes_and_scripts/Weapons/Guns/gun.gd" id="1_ow3q4"]
-[ext_resource type="ArrayMesh" uid="uid://b4p23tqbkboo3" path="res://models/wpn_ak47.obj" id="2_5fnef"]
+[ext_resource type="Script" path="res://scenes_and_scripts/Weapons/Guns/gun.gd" id="1_ow3q4"]
+[ext_resource type="ArrayMesh" uid="uid://b58ucb0g75uvf" path="res://models/wpn_ak47.obj" id="2_5fnef"]
 [ext_resource type="PackedScene" uid="uid://d4bo3dg5b42r2" path="res://scenes_and_scripts/Weapons/Projectiles/base_projectile.tscn" id="2_11m5t"]
 
 [node name="AK14" type="Node3D" node_paths=PackedStringArray("muzzle_position")]
