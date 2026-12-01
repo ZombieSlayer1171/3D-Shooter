@@ -1,0 +1,26 @@
+# Material file for wpn_ak47.obj
+
+newmtl gunmetal
+	Ns 100
+	d 1
+	illum 2
+	Kd 0.4 0.41 0.46
+	Ks 0.05 0.1 0.11
+	Ka 0.0 0.09 0.03
+
+newmtl cherry_wood
+	Ns 1
+	d 1
+	illum 2
+	Kd 0.3 0.3 0.2
+	Ks 0.27 0.27 0.27
+	Ka 0.3 0.2 0.1
+
+newmtl brass
+	Ns 5
+	d 1
+	illum 2
+	Kd 0.46 0.37 0.12
+	Ks 0.3 0.21 0.0
+	Ka 0.2 0.15 0.05
+

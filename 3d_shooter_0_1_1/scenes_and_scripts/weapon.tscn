@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://cucfmuw5p8ir6"]
+
+[ext_resource type="ArrayMesh" uid="uid://b4p23tqbkboo3" path="res://models/wpn_ak47.obj" id="1_jctc7"]
+[ext_resource type="Script" path="res://scenes_and_scripts/weapon.gd" id="1_kkp8s"]
+
+[node name="weapon" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.2, -1)
+script = ExtResource("1_kkp8s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.213347, -0.0117632, 0)
+mesh = ExtResource("1_jctc7")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.028029)
+target_position = Vector3(0, 0, -100)
+collide_with_areas = true
+debug_shape_custom_color = Color(1, 0.6, 0, 1)
+
+[node name="muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000898123, -0.00163671, -0.778396)

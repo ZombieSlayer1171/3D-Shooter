@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://d4bo3dg5b42r2"]
+
+[ext_resource type="Script" path="res://scenes_and_scripts/projectile.gd" id="1_26bm4"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tnxj0"]
+height = 2.90155
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cuigl"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_v8w8x"]
+
+[node name="projectile" type="CharacterBody3D"]
+script = ExtResource("1_26bm4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, -4.37114e-09, -0.1, 0, 0.1, -4.37114e-09, 0, 0, 0)
+shape = SubResource("CylinderShape3D_tnxj0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_cuigl")
+mesh = SubResource("BoxMesh_v8w8x")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -1)
+debug_shape_custom_color = Color(0.8, 0.6, 0, 1)
+
+[node name="tracer" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.117647, 0, 1)
+light_energy = 3.0
+light_indirect_energy = 1.5
+light_size = 0.1
+omni_range = 20.0
