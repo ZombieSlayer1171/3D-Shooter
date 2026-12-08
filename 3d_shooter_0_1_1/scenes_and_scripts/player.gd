@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+class_name Player
+
 enum ItemSlot {Primary, Secondary, Melee}
 
 @export var primary : BaseWeapon = null
@@ -7,39 +9,35 @@ enum ItemSlot {Primary, Secondary, Melee}
 @export var melee : BaseWeapon = null
 @export var active_slot : ItemSlot = ItemSlot.Primary
 
-# Movement variablesw
+# Node references
+@onready var camera : Node3D = $Head
+@onready var camera_offset : Camera3D = camera.get_node("Camera")
+@onready var weapon_hold_pos : Node3D = camera.get_node("Weapon")
+
+# Movement variables
 var SPEED: float = 3.0 # Typical walking pacwe.
 var multiplier_speed_run: float = 3.0
 var JUMP_VELOCITY: float = 3.5 # Based on tests I did myself. Stayed airborne about a half-second, jumping about 2 feet high.
+var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+# Camera variables
 var MOUSE_SENSITIVITY: float = 0.004
 var CAMERA_PITCH_LIMIT: float = 1.4 # ~80 degrees of rotation
-var camera_fov: float = 100.0 # Camera's Field-Of-View. How wide you can see in degrees.
-var camera_fov_zoom: float = 4.0 # Zoom magnification when aiming. camera_fov is divided by this value when aiming.
+var DEFAULT_CAMERA_FOV = 100.0
+@onready var INIT_WEAPON_HOLD_POS = weapon_hold_pos.position
+
 var healthpoints: int = 1000 # Sets the player's healthpoints. This will be used later. 
 var mouse_captured : bool = false
 
-# Node references
-@onready var camera = $Head
-@onready var weapon_hold_pos : Node3D = camera.get_node("Weapon")
-
-# Sets the player's camera's field of view in degrees of height. A larger value allows...
-# ...the player to see more on screen, but on typical flatscreens, makes objects in...
-# ...the world appear further away. An FOV of 60-80 is typical of FPS games, but the default...
-# ...here is 100 degrees.
-var CAMERA_FOV = 100.0
-
-# Movement variables
-var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-
 func _ready() -> void:
-	call_deferred("_update_weapon_visual") # Call defered to prevent parenting issues
+	call_deferred("switch_weapon", active_slot) # Update weapon on first play. Call defered to prevent parenting issues
+	reset_camera_fov()
 
 func _physics_process(delta: float) -> void:
 	_handle_gravity(delta)
 	_handle_jump()
 	_handle_movement()
 	move_and_slide()
-	$Head/camera.fov = CAMERA_FOV # Constantly updates the camera's FOV in case it is changed.
 			
 
 
@@ -133,11 +131,11 @@ func switch_weapon_n(num: int):
 func switch_weapon(slot: ItemSlot):
 	var beforeWeapon = get_equipped_weapon()
 	if beforeWeapon:
-		beforeWeapon.on_unequip()
+		beforeWeapon.on_unequip(self)
 	active_slot = slot
 	var afterWeapon = get_equipped_weapon()
 	if afterWeapon:
-		afterWeapon.on_unequip()
+		afterWeapon.on_equip(self)
 	_update_weapon_visual()
 
 # --------------------------------------------------------------------------
@@ -148,16 +146,23 @@ func _handle_mouse_look(event: InputEvent) -> void:
 	if _is_mouse_look_event(event):
 		var mouse_motion := (event as InputEventMouseMotion).relative * MOUSE_SENSITIVITY
 		
-		# Horizontal rotation (player body)
-		rotate_y(-mouse_motion.x)
-		
-		# Vertical rotation (camera only)
-		camera.rotate_x(-mouse_motion.y)
-		camera.rotation.x = clamp(camera.rotation.x, -CAMERA_PITCH_LIMIT, CAMERA_PITCH_LIMIT)
+		move_camera(-mouse_motion)
+
+func move_camera(direction: Vector2) -> void:
+	# Rotate player object
+	rotate_y(direction.x)
+	# Rotate camera object
+	camera.rotate_x(direction.y)
+	camera.rotation.x = clamp(camera.rotation.x, -CAMERA_PITCH_LIMIT, CAMERA_PITCH_LIMIT)
+
+func reset_camera_fov():
+	set_camera_fov(DEFAULT_CAMERA_FOV)
+
+func set_camera_fov(new_fov):
+	camera_offset.fov = new_fov
 
 func _is_mouse_look_event(event: InputEvent) -> bool:
 	return event is InputEventMouseMotion and mouse_captured
-
 
 func capture_mouse():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -169,6 +174,12 @@ func release_mouse():
 # --------------------------------------------------------------------------
 # Action Handlers
 # --------------------------------------------------------------------------
+
+func reset_hand_pos():
+	set_hand_pos_to(INIT_WEAPON_HOLD_POS)
+	
+func set_hand_pos_to(pos):
+	weapon_hold_pos.position = pos
 
 func _toggle_mouse_capture() -> void:
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
