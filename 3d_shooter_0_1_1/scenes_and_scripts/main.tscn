@@ -39,7 +39,7 @@ safe_margin = 0.01
 
 [node name="Player" parent="." node_paths=PackedStringArray("primary") instance=ExtResource("2_4ttks")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.37359, 1.2444, 2.42639)
-primary = NodePath("../AK14")
+primary = NodePath("../AK47")
 
-[node name="AK14" parent="." instance=ExtResource("3_x7wbu")]
+[node name="AK47" parent="." instance=ExtResource("3_x7wbu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.87174, 0.290332, -0.840385)

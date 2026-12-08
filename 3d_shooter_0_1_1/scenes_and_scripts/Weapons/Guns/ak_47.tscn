@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://uymolivv4c1r" path="res://models/wpn_ak47.obj" id="2_5fnef"]
 [ext_resource type="PackedScene" uid="uid://d4bo3dg5b42r2" path="res://scenes_and_scripts/Weapons/Projectiles/base_projectile.tscn" id="2_11m5t"]
 
-[node name="AK14" type="Node3D"]
+[node name="AK47" type="Node3D"]
 script = ExtResource("1_4ht4s")
 is_full_auto = true
 fire_rate = 10.0
