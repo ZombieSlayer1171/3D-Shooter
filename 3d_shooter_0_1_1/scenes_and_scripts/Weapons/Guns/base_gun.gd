@@ -28,7 +28,7 @@ var ads_zoom: float = 2.0 # When aiming, divide FOV by this number for a zoom ef
 # Runtime Variables
 var is_trigger_down = false
 var last_shot = 0
-var MS_FIRE_DELAY = 1000/fire_rate
+@onready var MS_FIRE_DELAY = 1000/fire_rate
 
 func _ready():
 	assert(ads_offset != null, "ERROR: ads_offset for %s is null! Please create a Node3D with the name 'AdsOffset' in the gun" % [self])
