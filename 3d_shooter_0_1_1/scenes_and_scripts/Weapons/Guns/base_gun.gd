@@ -71,8 +71,8 @@ func _physics_process(delta: float) -> void:
 				is_trigger_down = false
 
 func _handle_recoil():
-	var recoil_rotation = Vector2(randf_range(recoil_vertical_min, recoil_vertical_max),
-		randf_range(-recoil_horizontal_min, -recoil_horizontal_max))
+	var recoil_rotation = Vector2(randf_range(-recoil_horizontal_min, -recoil_horizontal_max),
+			randf_range(recoil_vertical_min, recoil_vertical_max))
 
 	player.move_camera(recoil_rotation)
 
@@ -81,3 +81,4 @@ func fire():
 	new_projectile.position = muzzle_position.global_position # Move projectile to the weapon's muzzle.
 	new_projectile.basis = muzzle_position.global_transform.basis # Rotate projectile to align with weapon's muzzle.
 	get_tree().root.add_child(new_projectile)
+	_handle_recoil()
