@@ -21,7 +21,7 @@ var JUMP_VELOCITY: float = 3.5 # Based on tests I did myself. Stayed airborne ab
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 # Camera variables
-var MOUSE_SENSITIVITY: float = 0.004
+var MOUSE_SENSITIVITY: float = 0.004/100 # Relative to fov
 var CAMERA_PITCH_LIMIT: float = 1.4 # ~80 degrees of rotation
 var DEFAULT_CAMERA_FOV = 100.0
 @onready var INIT_WEAPON_HOLD_POS = weapon_hold_pos.position
@@ -144,7 +144,7 @@ func switch_weapon(slot: ItemSlot):
 
 func _handle_mouse_look(event: InputEvent) -> void:
 	if _is_mouse_look_event(event):
-		var mouse_motion := (event as InputEventMouseMotion).relative * MOUSE_SENSITIVITY
+		var mouse_motion := (event as InputEventMouseMotion).relative * MOUSE_SENSITIVITY * camera_offset.fov
 		
 		move_camera(-mouse_motion)
 
