@@ -10,7 +10,6 @@
 floor_max_angle = 0.349066
 safe_margin = 0.01
 script = ExtResource("1_jyx7e")
-active_slot = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_5qvka")
