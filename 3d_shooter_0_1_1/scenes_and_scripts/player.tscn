@@ -10,6 +10,7 @@
 floor_max_angle = 0.349066
 safe_margin = 0.01
 script = ExtResource("1_jyx7e")
+active_slot = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_5qvka")
@@ -20,7 +21,7 @@ shape = SubResource("CapsuleShape3D_k5gwn")
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.659316, 0)
 
-[node name="camera" type="Camera3D" parent="Head"]
+[node name="Camera" type="Camera3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.174293)
 fov = 100.0
 near = 0.1

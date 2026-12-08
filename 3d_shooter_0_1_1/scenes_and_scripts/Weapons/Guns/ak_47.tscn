@@ -1,20 +1,22 @@
 [gd_scene load_steps=4 format=3 uid="uid://byoa1ko1u1m1w"]
 
 [ext_resource type="Script" path="res://scenes_and_scripts/Weapons/Guns/base_gun.gd" id="1_4ht4s"]
-[ext_resource type="ArrayMesh" uid="uid://b58ucb0g75uvf" path="res://models/wpn_ak47.obj" id="2_5fnef"]
+[ext_resource type="ArrayMesh" uid="uid://uymolivv4c1r" path="res://models/wpn_ak47.obj" id="2_5fnef"]
 [ext_resource type="PackedScene" uid="uid://d4bo3dg5b42r2" path="res://scenes_and_scripts/Weapons/Projectiles/base_projectile.tscn" id="2_11m5t"]
 
-[node name="AK14" type="Node3D" node_paths=PackedStringArray("muzzle_position")]
+[node name="AK14" type="Node3D"]
 script = ExtResource("1_4ht4s")
 is_full_auto = true
 fire_rate = 10.0
 projectile = ExtResource("2_11m5t")
-muzzle_position = NodePath("Muzzle")
 metadata/_custom_type_script = "uid://ct7ksybdvw7h4"
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.213347, 0.126668, -0.402792)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.214906, 0.126668, -0.402792)
 mesh = ExtResource("2_5fnef")
 
 [node name="Muzzle" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000898123, 0.136795, -1.18119)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000661224, 0.136795, -1.18119)
+
+[node name="AdsOffset" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.246984, 0.485753)
