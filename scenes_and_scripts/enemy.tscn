@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://vucg43blumd4"]
 
 [ext_resource type="Script" path="res://scenes_and_scripts/enemy.gd" id="1_bst7n"]
-[ext_resource type="ArrayMesh" uid="uid://7o5gak8vi6ge" path="res://models/assaultcube_playermodel.obj" id="2_kvwlj"]
+[ext_resource type="ArrayMesh" uid="uid://b6qmf54aqwmem" path="res://models/assaultcube_playermodel.obj" id="2_kvwlj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pip6s"]
 radius = 0.467321

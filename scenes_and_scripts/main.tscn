@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bkawjaxv0u0wd" path="res://scenes_and_scripts/player.tscn" id="2_4ttks"]
 [ext_resource type="PackedScene" uid="uid://vucg43blumd4" path="res://scenes_and_scripts/enemy.tscn" id="2_qi0y5"]
-[ext_resource type="PackedScene" uid="uid://byoa1ko1u1m1w" path="res://scenes_and_scripts/Weapons/Guns/ak_47.tscn" id="3_x7wbu"]
+[ext_resource type="PackedScene" uid="uid://cyfwwbkm8pr36" path="res://scenes_and_scripts/Weapons/Guns/ak_47.tscn" id="3_x7wbu"]
 
 [node name="main" type="Node3D"]
 
