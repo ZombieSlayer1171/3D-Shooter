@@ -21,6 +21,7 @@ var JUMP_VELOCITY: float = 3.5 # Based on tests I did myself. Stayed airborne ab
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 # Camera variables
+var JOYSTICK_SENSITIVITY: float = 0.018/100
 var MOUSE_SENSITIVITY: float = 0.004/100 # Relative to fov
 var CAMERA_PITCH_LIMIT: float = 1.4 # ~80 degrees of rotation
 var DEFAULT_CAMERA_FOV = 100.0
@@ -146,10 +147,14 @@ func switch_weapon(slot: ItemSlot):
 # --------------------------------------------------------------------------
 
 func _handle_mouse_look(event: InputEvent) -> void:
+	var joystick_input := Input.get_vector("look_right","look_left","look_down","look_up")
+	var mouse_input = Vector2.ZERO
+	
 	if _is_mouse_look_event(event):
-		var mouse_motion := (event as InputEventMouseMotion).relative * MOUSE_SENSITIVITY * camera_offset.fov
+		mouse_input = -(event as InputEventMouseMotion).relative
 		
-		move_camera(-mouse_motion)
+		
+	move_camera((mouse_input * MOUSE_SENSITIVITY + joystick_input * JOYSTICK_SENSITIVITY)  * camera_offset.fov)
 
 func move_camera(direction: Vector2) -> void:
 	# Rotate player object
