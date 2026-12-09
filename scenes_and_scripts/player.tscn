@@ -27,4 +27,4 @@ near = 0.1
 far = 2500.0
 
 [node name="Weapon" type="Node3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.518201, -0.370274, -1.00319)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.3, -0.6)
