@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-class_name BaseProjectile
+class_name Projectile
 
 @onready var ray = $RayCast3D
 

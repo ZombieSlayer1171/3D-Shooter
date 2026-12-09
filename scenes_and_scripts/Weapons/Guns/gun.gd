@@ -1,6 +1,6 @@
-extends BaseWeapon
+extends Weapon
 
-class_name BaseGun
+class_name Gun
 
 # Is holding down shoot allowed
 @export var is_full_auto : bool = false

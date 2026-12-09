@@ -43,3 +43,7 @@ primary = NodePath("../AK47")
 
 [node name="AK47" parent="." instance=ExtResource("3_x7wbu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.01327, 0.290332, -0.558064)
+recoil_vertical_min = null
+recoil_vertical_max = null
+recoil_horizontal_min = null
+recoil_horizontal_max = null

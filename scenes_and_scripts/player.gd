@@ -4,9 +4,9 @@ class_name Player
 
 enum ItemSlot {Primary, Secondary, Melee}
 
-@export var primary : BaseWeapon = null
-@export var secondary : BaseWeapon = null
-@export var melee : BaseWeapon = null
+@export var primary : Weapon = null
+@export var secondary : Weapon = null
+@export var melee : Weapon = null
 @export var active_slot : ItemSlot = ItemSlot.Primary
 
 # Node references
@@ -210,7 +210,7 @@ func _update_weapon_visual():
 		equipped_weapon.show()
 
 # Updates the currently held weapon position
-func _update_weapon_position(weapon : BaseWeapon):
+func _update_weapon_position(weapon : Weapon):
 	weapon.reparent(weapon_hold_pos)
 	weapon.position = Vector3.ZERO
 	weapon.rotation = Vector3.ZERO
@@ -219,7 +219,7 @@ func _update_weapon_position(weapon : BaseWeapon):
 # Get Functions
 # --------------------------------------------------------------------------
 
-func get_equipped_weapon() -> BaseWeapon:
+func get_equipped_weapon() -> Weapon:
 	match active_slot:
 		ItemSlot.Primary:
 			return primary

@@ -9,6 +9,10 @@ script = ExtResource("1_181cj")
 is_full_auto = true
 fire_rate = 10.0
 projectile = ExtResource("2_11m5t")
+recoil_vertical_min = null
+recoil_vertical_max = null
+recoil_horizontal_min = null
+recoil_horizontal_max = null
 metadata/_custom_type_script = "uid://ct7ksybdvw7h4"
 
 [node name="Mesh" type="MeshInstance3D" parent="."]

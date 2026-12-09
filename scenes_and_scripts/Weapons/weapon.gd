@@ -1,6 +1,6 @@
 extends Node3D
 
-class_name BaseWeapon
+class_name Weapon
 
 func on_primary_use(is_down : bool):
 	pass
