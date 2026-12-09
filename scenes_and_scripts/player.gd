@@ -57,6 +57,9 @@ var input_switch_next : String = "next_item"
 var input_switch_previous : String = "previous_item"
 
 func _input(event: InputEvent) -> void:
+	if not mouse_captured:
+		return
+		
 	_handle_mouse_look(event)
 	
 	# Weapon Actions
